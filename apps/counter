@@ -1,0 +1,10 @@
+
+{
+  "id": "counter",
+  "name": "Counter",
+  "description": "数字を自由にカウント",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🔢",
+  "main": "index.html"
+}
