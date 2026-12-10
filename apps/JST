@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link
+  rel="alternate"
+  type="application/json+oembed"
+  href="https://hello-world-mk.github.io/JST/oembed.json"
+  title="JST Clock"
+/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JST Clock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#clock {
+  font-size: clamp(60px, 15vw, 160px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #000000;
+  font-variant-numeric: tabular-nums;
+}
+</style>
+</head>
+
+<body>
+
+<div id="clock">00:00</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  const time = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).format(now);
+
+  document.getElementById('clock').textContent = time;
+}
+
+// 初回表示
+updateClock();
+
+// 毎秒確認（表示は分単位）
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
