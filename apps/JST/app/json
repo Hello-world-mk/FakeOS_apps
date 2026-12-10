@@ -1,0 +1,10 @@
+
+{
+  "id": "digital-clock",
+  "name": "Digital Clock",
+  "description": "シンプルなデジタル時計",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🕒",
+  "main": "index.html"
+}
