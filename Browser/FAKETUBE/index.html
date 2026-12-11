@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FakeTube</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f0f;color:white;font-family:Arial,"Noto Sans JP",sans-serif}
+header{height:62px;display:flex;align-items:center;padding:0 20px;gap:20px;background:#181818;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#ff3333;white-space:nowrap}
+.search{display:flex;margin:auto;width:min(500px,60%);gap:0}
+.search input{flex:1;min-width:0;background:#101010;border:1px solid #444;border-radius:22px 0 0 22px;padding:11px 16px;color:white}
+.search button{background:#333;border:1px solid #444;color:white;padding:0 20px;border-radius:0 22px 22px 0}
+main{padding:20px}
+.categories{display:flex;gap:10px;overflow:auto;margin-bottom:22px}
+.category{border:0;border-radius:8px;padding:9px 16px;background:#303030;color:white;white-space:nowrap}
+.category.active{background:white;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:25px 17px}
+.video{cursor:pointer;min-width:0}
+.thumb{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative}
+.duration{position:absolute;right:8px;bottom:8px;background:#000c;padding:4px 6px;border-radius:4px;font-size:12px}
+.info{display:flex;gap:11px;margin-top:12px}
+.avatar{width:37px;height:37px;border-radius:50%;background:#555;display:grid;place-items:center;flex-shrink:0}
+.title{font-size:14px;font-weight:bold;line-height:1.5}
+.meta{font-size:12px;color:#aaa;margin-top:5px}
+#player{display:none;max-width:900px;margin:20px auto}
+#player iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
+#player h2{font-size:20px}
+#back{background:#333;color:white;border:0;padding:10px 16px;border-radius:8px;margin-bottom:15px}
+.empty{text-align:center;color:#aaa;padding:50px}
+@media(max-width:550px){main{padding:12px}.grid{grid-template-columns:1fr 1fr;gap:15px 10px}.thumb{height:110px}.logo{font-size:18px}header{padding:0 10px;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">▶ FakeTube</div>
+ <div class="search">
+  <input id="query" placeholder="検索" oninput="render()">
+  <button onclick="render()">⌕</button>
+ </div>
+</header>
+<main>
+ <div id="home">
+  <div class="categories">
+   <button class="category active" onclick="category('すべて',this)">すべて</button>
+   <button class="category" onclick="category('テクノロジー',this)">テクノロジー</button>
+   <button class="category" onclick="category('音楽',this)">音楽</button>
+   <button class="category" onclick="category('ゲーム',this)">ゲーム</button>
+   <button class="category" onclick="category('自然',this)">自然</button>
+  </div>
+  <div class="grid" id="videos"></div>
+ </div>
+ <div id="player">
+  <button id="back" onclick="closeVideo()">← 戻る</button>
+  <div id="screen"></div>
+  <h2 id="videoTitle"></h2>
+  <p style="color:#aaa">FakeTube · 動画ページ</p>
+ </div>
+</main>
+<script>
+const data=[
+ {title:"コンピューターの世界へようこそ！",channel:"FakeTube公式",category:"テクノロジー",icon:"💻",color:"linear-gradient(135deg,#0755a8,#00c6ff)",duration:"5:24"},
+ {title:"美しい海の風景",channel:"Nature Channel",category:"自然",icon:"🌊",color:"linear-gradient(135deg,#0055aa,#36d6c5)",duration:"8:12"},
+ {title:"ゲームの歴史を振り返る",channel:"Game Lab",category:"ゲーム",icon:"🎮",color:"linear-gradient(135deg,#6929a8,#ec61aa)",duration:"12:05"},
+ {title:"音楽のある暮らし",channel:"Music Studio",category:"音楽",icon:"🎵",color:"linear-gradient(135deg,#ed4c79,#ffb64d)",duration:"3:45"},
+ {title:"未来のAI技術",channel:"Tech News",category:"テクノロジー",icon:"🤖",color:"linear-gradient(135deg,#192a56,#6c5ce7)",duration:"9:31"},
+ {title:"森の中を散歩してみた",channel:"Nature Channel",category:"自然",icon:"🌲",color:"linear-gradient(135deg,#075b36,#a2d66b)",duration:"6:20"},
+ {title:"ゲーム実況！",channel:"Player One",category:"ゲーム",icon:"🕹️",color:"linear-gradient(135deg,#ff512f,#dd2476)",duration:"15:42"},
+ {title:"電子音楽を作ってみた",channel:"Music Studio",category:"音楽",icon:"🎹",color:"linear-gradient(135deg,#3023ae,#53a0fd)",duration:"4:18"}
+];
+let currentCategory="すべて";
+function render(){
+ const q=document.getElementById("query").value.toLowerCase();
+ const list=data.filter(v=>(currentCategory==="すべて"||v.category===currentCategory)&&(v.title+v.channel+v.category).toLowerCase().includes(q));
+ document.getElementById("videos").innerHTML=list.map((v,i)=>`
+ <div class="video" onclick="playVideo(${data.indexOf(v)})">
+  <div class="thumb" style="background:${v.color}">
+   ${v.icon}<span class="duration">${v.duration}</span>
+  </div>
+  <div class="info">
+   <div class="avatar">${v.icon}</div>
+   <div><div class="title">${v.title}</div><div class="meta">${v.channel}<br>FakeTube</div></div>
+  </div>
+ </div>`).join("")||'<div class="empty">動画が見つかりませんでした。</div>';
+}
+function category(c,b){
+ currentCategory=c;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");render();
+}
+function playVideo(i){
+ const v=data[i];
+ document.getElementById("home").style.display="none";
+ document.getElementById("player").style.display="block";
+ document.getElementById("videoTitle").textContent=v.title;
+ document.getElementById("screen").innerHTML=`
+ <div style="aspect-ratio:16/9;background:${v.color};display:grid;place-items:center;font-size:90px">${v.icon}</div>
+ <p style="color:#aaa">これはFakeTubeのデモ動画です。</p>`;
+ window.scrollTo(0,0);
+}
+function closeVideo(){
+ document.getElementById("player").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+render();
+</script>
+</body>
+</html>
