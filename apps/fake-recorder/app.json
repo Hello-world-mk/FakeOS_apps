@@ -1,0 +1,9 @@
+{
+  "id": "fake-recorder",
+  "name": "Fake Recorder",
+  "description": "マイクで録音して再生・保存",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🎙️",
+  "main": "index.html"
+}

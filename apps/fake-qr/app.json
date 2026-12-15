@@ -1,0 +1,9 @@
+{
+  "id": "fake-qr",
+  "name": "Fake QR",
+  "description": "QRコードの作成・読み取り",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "▦",
+  "main": "index.html"
+}

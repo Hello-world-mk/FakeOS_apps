@@ -1,0 +1,9 @@
+{
+  "id": "fake-music",
+  "name": "Fake Music",
+  "description": "音声ファイルを再生",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🎵",
+  "main": "index.html"
+}

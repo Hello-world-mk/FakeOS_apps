@@ -1,0 +1,9 @@
+{
+  "id": "fake-calculator",
+  "name": "Fake Calculator",
+  "description": "関数計算と計算履歴に対応",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🧮",
+  "main": "index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "fake-tasks",
+  "name": "Fake Tasks",
+  "description": "期限付きToDoリスト",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "✅",
+  "main": "index.html"
+}

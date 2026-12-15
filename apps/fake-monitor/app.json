@@ -1,0 +1,9 @@
+{
+  "id": "fake-monitor",
+  "name": "Fake Monitor",
+  "description": "ブラウザーで取得可能なシステム情報を表示",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "📊",
+  "main": "index.html"
+}

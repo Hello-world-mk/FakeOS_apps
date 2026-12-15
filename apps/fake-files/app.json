@@ -1,0 +1,9 @@
+{
+  "id": "fake-files",
+  "name": "Fake Files",
+  "description": "ファイルやフォルダを作成・整理",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "📁",
+  "main": "index.html"
+}

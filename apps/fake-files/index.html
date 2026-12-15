@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Files</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#263448;font:14px Arial,"Noto Sans JP",sans-serif}header{background:#fff;padding:14px 18px;border-bottom:1px solid #dfe5ee;display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:18px;margin:0 auto 0 0}.version{color:#718096;font-size:12px}main{padding:16px;max-width:900px;margin:auto}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}button{border:0;border-radius:8px;padding:9px 12px;background:#2878e8;color:#fff;cursor:pointer}button.secondary{background:#e5edf8;color:#29405f}.list{background:#fff;border:1px solid #e0e6ef;border-radius:12px;overflow:hidden}.row{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #edf0f5}.row:last-child{border:0}.row .name{flex:1;min-width:0;overflow-wrap:anywhere}.meta{font-size:12px;color:#778399}.empty{padding:28px;text-align:center;color:#718096}
+</style>
+<header><h1>📁 Fake Files</h1><span class="version">v1.0.0 · FakeOS 5.0</span></header>
+<main><div class="toolbar"><button id="newFile">＋ ファイル</button><button id="newFolder">📁 フォルダ</button><button class="secondary" id="import">ファイルを追加</button><input id="upload" type="file" multiple hidden></div><div class="list" id="list"></div></main>
+<script>
+const KEY="fakeos.fake-files.v1";let items=JSON.parse(localStorage.getItem(KEY)||"[]");
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
+function descendants(name,seen=new Set()){if(seen.has(name))return seen;seen.add(name);items.filter(x=>x.type==="folder"&&x.parent===name).forEach(x=>descendants(x.name,seen));return seen}
+function render(){const list=document.querySelector("#list");list.replaceChildren();if(!items.length){list.innerHTML='<div class="empty">ファイルやフォルダはありません。作成してみましょう。</div>';return}
+items.forEach((item,index)=>{const row=document.createElement("div");row.className="row";const icon=document.createElement("span");icon.textContent=item.type==="folder"?"📁":"📄";const name=document.createElement("span");name.className="name";name.textContent=item.name;const meta=document.createElement("span");meta.className="meta";meta.textContent=[item.type==="folder"?"フォルダ":item.size||"ファイル",item.parent?`保存先: ${item.parent}`:""].filter(Boolean).join(" · ");row.append(icon,name,meta);
+for(const [label,action] of [["名前変更",()=>{const v=prompt("新しい名前",item.name);if(v?.trim()){const old=item.name,name=v.trim();if(item.type==="folder"&&items.some(x=>x!==item&&x.type==="folder"&&x.name===name)){alert("同じ名前のフォルダがあります。");return}item.name=name;if(item.type==="folder")items.filter(x=>x.parent===old).forEach(x=>x.parent=name);save()}}],["移動",()=>{const folders=items.filter(x=>x.type==="folder"&&x!==item);const v=prompt(`移動先フォルダ名（ルートは空欄）\n${folders.map(x=>x.name).join("、")||"フォルダなし"}`,item.parent||"");if(v===null)return;const destination=v.trim();if(destination&&!folders.some(x=>x.name===destination)){alert("移動先フォルダが見つかりません。");return}if(item.type==="folder"&&descendants(item.name).has(destination)){alert("自分自身または子フォルダには移動できません。");return}item.parent=destination;save()}],["削除",()=>{if(item.type==="folder"&&items.some(x=>x.parent===item.name)){alert("このフォルダには項目があります。中身を移動または削除してから削除してください。");return}if(confirm(`「${item.name}」を削除しますか？`)){items.splice(index,1);save()}}]]){const b=document.createElement("button");b.className="secondary";b.textContent=label;b.onclick=action;row.append(b)}list.append(row)})}
+document.querySelector("#newFile").onclick=()=>{const name=prompt("ファイル名");if(name?.trim()){items.push({name:name.trim(),type:"file",parent:""});save()}};
+document.querySelector("#newFolder").onclick=()=>{const name=prompt("フォルダ名");if(name?.trim()){if(items.some(x=>x.type==="folder"&&x.name===name.trim())){alert("同じ名前のフォルダがあります。");return}items.push({name:name.trim(),type:"folder",parent:""});save()}};
+document.querySelector("#import").onclick=()=>document.querySelector("#upload").click();
+document.querySelector("#upload").onchange=e=>{for(const f of e.target.files)items.push({name:f.name,type:"file",size:`${Math.ceil(f.size/1024)} KB`,parent:""});save();e.target.value=""};
+render();
+</script>
+</html>

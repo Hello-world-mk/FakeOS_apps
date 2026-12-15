@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Tasks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#263448;font:14px Arial,"Noto Sans JP",sans-serif}header{padding:14px 18px;background:white;border-bottom:1px solid #dfe5ee;display:flex;gap:12px;align-items:center}h1{font-size:18px;margin:0 auto 0 0}.ver{font-size:12px;color:#718096}main{padding:16px;max-width:760px;margin:auto}.form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input{font:inherit;border:1px solid #d8e0ec;border-radius:8px;padding:10px;background:white;color:#263448}input[type=text]{flex:1;min-width:150px}button{border:0;border-radius:8px;padding:9px 12px;background:#2878e8;color:white;cursor:pointer}.filters{display:flex;gap:6px;margin-bottom:10px}.filters button{background:#e5edf8;color:#29405f}.row{display:flex;gap:10px;align-items:center;padding:11px;background:white;border:1px solid #e0e6ef;border-radius:9px;margin:6px 0}.row span:nth-child(2){flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:#8995a6}.due{font-size:12px;color:#718096}.del{background:#fce7e7;color:#9e3434}
+</style>
+<header><h1>✅ Fake Tasks</h1><span class="ver">v1.0.0 · FakeOS 5.0</span></header>
+<main><form class="form" id="form"><input id="task" type="text" placeholder="タスクを入力" required><input id="due" type="date"><button>追加</button></form><div class="filters"><button data-filter="all">すべて</button><button data-filter="open">未完了</button><button data-filter="done">完了</button></div><div id="list"></div></main>
+<script>
+const KEY="fakeos.fake-tasks.v1";let tasks=JSON.parse(localStorage.getItem(KEY)||"[]"),filter="all";const save=()=>{localStorage.setItem(KEY,JSON.stringify(tasks));render()};
+function render(){const root=document.querySelector("#list");root.replaceChildren();tasks.filter(t=>filter==="all"||(filter==="done"?t.done:!t.done)).forEach(t=>{const row=document.createElement("div");row.className="row";const check=document.createElement("input");check.type="checkbox";check.checked=t.done;check.onchange=()=>{t.done=check.checked;save()};const text=document.createElement("span");text.textContent=t.text;text.className=t.done?"done":"";const due=document.createElement("span");due.className="due";due.textContent=t.due?`期限 ${t.due}`:"";const del=document.createElement("button");del.className="del";del.textContent="削除";del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save()};row.append(check,text,due,del);root.append(row)});if(!root.children.length)root.textContent="タスクはありません。"}
+document.querySelector("#form").onsubmit=e=>{e.preventDefault();const input=document.querySelector("#task"),text=input.value.trim();if(!text)return;tasks.unshift({id:crypto.randomUUID(),text,due:document.querySelector("#due").value,done:false});input.value="";document.querySelector("#due").value="";save()};
+document.querySelector(".filters").onclick=e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;render()}};render();
+</script>
+</html>

@@ -1,0 +1,9 @@
+{
+  "id": "fake-diagram",
+  "name": "Fake Diagram",
+  "description": "図形と接続線で図解を作成",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🔷",
+  "main": "index.html"
+}
