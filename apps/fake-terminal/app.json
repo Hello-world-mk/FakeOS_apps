@@ -1,0 +1,9 @@
+{
+  "id": "fake-terminal",
+  "name": "Fake Terminal",
+  "description": "FakeOS専用の安全なコマンドを実行",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "⌨️",
+  "main": "index.html"
+}

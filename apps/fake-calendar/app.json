@@ -1,0 +1,9 @@
+{
+  "id": "fake-calendar",
+  "name": "Fake Calendar",
+  "description": "月間・週間表示と予定管理",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🗓️",
+  "main": "index.html"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "fake-notes",
+  "name": "Fake Notes",
+  "description": "メモの作成・編集・検索",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "📝",
+  "main": "index.html"
+}

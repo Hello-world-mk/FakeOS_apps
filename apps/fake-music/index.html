@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Music</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#263448;font:14px Arial,"Noto Sans JP",sans-serif}header{padding:14px 18px;background:white;border-bottom:1px solid #dfe5ee;display:flex;gap:12px;align-items:center}h1{font-size:18px;margin:0 auto 0 0}.ver{font-size:12px;color:#718096}main{padding:18px;max-width:760px;margin:auto}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button{border:0;border-radius:8px;padding:9px 13px;background:#2878e8;color:white;cursor:pointer}audio{width:100%;margin:12px 0}.track{padding:11px;border:1px solid #e0e6ef;background:#fff;border-radius:9px;margin:6px 0;display:flex;gap:8px;align-items:center}.track span{flex:1;overflow-wrap:anywhere}.track.active{border-color:#2878e8;background:#edf5ff}.muted{color:#718096;font-size:12px}
+</style>
+<header><h1>🎵 Fake Music</h1><span class="ver">v1.0.0 · FakeOS 5.0</span></header>
+<main><div class="controls"><button id="pick">音声ファイルを追加</button><input id="files" type="file" accept="audio/*" multiple hidden><button id="prev">⏮</button><button id="play">▶ / ⏸</button><button id="next">⏭</button></div><div id="now" class="muted">再生する音声ファイルを追加してください。</div><audio id="audio" controls></audio><div id="list"></div></main>
+<script>
+const audio=document.querySelector("#audio"),tracks=[];let current=-1;
+document.querySelector("#pick").onclick=()=>document.querySelector("#files").click();document.querySelector("#files").onchange=e=>{for(const f of e.target.files)tracks.push({name:f.name,url:URL.createObjectURL(f)});render();if(current<0&&tracks.length)play(0);e.target.value=""};
+function play(i){if(!tracks.length)return;current=(i+tracks.length)%tracks.length;audio.src=tracks[current].url;audio.play().catch(()=>{});document.querySelector("#now").textContent=tracks[current].name;render()}
+function render(){const root=document.querySelector("#list");root.replaceChildren();tracks.forEach((t,i)=>{const row=document.createElement("div");row.className="track"+(i===current?" active":"");const title=document.createElement("span");title.textContent=t.name;const b=document.createElement("button");b.textContent="再生";b.onclick=()=>play(i);row.append(title,b);root.append(row)})}
+document.querySelector("#play").onclick=()=>audio.paused?audio.play():audio.pause();document.querySelector("#next").onclick=()=>play(current+1);document.querySelector("#prev").onclick=()=>play(current-1);audio.onended=()=>play(current+1);
+</script>
+</html>

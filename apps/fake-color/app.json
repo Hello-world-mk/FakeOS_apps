@@ -1,0 +1,9 @@
+{
+  "id": "fake-color",
+  "name": "Fake Color",
+  "description": "カラーコード・色調整・配色管理",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🌈",
+  "main": "index.html"
+}

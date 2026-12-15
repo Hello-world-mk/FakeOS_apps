@@ -1,0 +1,9 @@
+{
+  "id": "fake-paint",
+  "name": "Fake Paint",
+  "description": "ブラシや図形で描画",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🎨",
+  "main": "index.html"
+}

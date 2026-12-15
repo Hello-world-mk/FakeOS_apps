@@ -1,0 +1,9 @@
+{
+  "id": "fake-share",
+  "name": "Fake Share",
+  "description": "アプリ間の共有領域とデータ入出力",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "↗",
+  "main": "index.html"
+}

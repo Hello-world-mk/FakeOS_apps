@@ -29,6 +29,141 @@
       "icon": "🕒",
       "version": "1.0.0",
       "url": "apps/JST/index.html"
+    },
+    {
+      "id": "fake-files",
+      "name": "Fake Files",
+      "description": "ファイルやフォルダを作成・整理",
+      "category": "Productivity",
+      "icon": "📁",
+      "version": "1.0.0",
+      "url": "apps/fake-files/index.html"
+    },
+    {
+      "id": "fake-notes",
+      "name": "Fake Notes",
+      "description": "メモの作成・編集・検索",
+      "category": "Productivity",
+      "icon": "📝",
+      "version": "1.0.0",
+      "url": "apps/fake-notes/index.html"
+    },
+    {
+      "id": "fake-calendar",
+      "name": "Fake Calendar",
+      "description": "月間・週間表示と予定管理",
+      "category": "Productivity",
+      "icon": "🗓️",
+      "version": "1.0.0",
+      "url": "apps/fake-calendar/index.html"
+    },
+    {
+      "id": "fake-calculator",
+      "name": "Fake Calculator",
+      "description": "関数計算と計算履歴に対応",
+      "category": "Tools",
+      "icon": "🧮",
+      "version": "1.0.0",
+      "url": "apps/fake-calculator/index.html"
+    },
+    {
+      "id": "fake-paint",
+      "name": "Fake Paint",
+      "description": "ブラシや図形で描画",
+      "category": "Creative",
+      "icon": "🎨",
+      "version": "1.0.0",
+      "url": "apps/fake-paint/index.html"
+    },
+    {
+      "id": "fake-monitor",
+      "name": "Fake Monitor",
+      "description": "ブラウザーで取得可能なシステム情報を表示",
+      "category": "Tools",
+      "icon": "📊",
+      "version": "1.0.0",
+      "url": "apps/fake-monitor/index.html"
+    },
+    {
+      "id": "fake-tasks",
+      "name": "Fake Tasks",
+      "description": "期限付きToDoリスト",
+      "category": "Productivity",
+      "icon": "✅",
+      "version": "1.0.0",
+      "url": "apps/fake-tasks/index.html"
+    },
+    {
+      "id": "fake-terminal",
+      "name": "Fake Terminal",
+      "description": "FakeOS専用の安全なコマンドを実行",
+      "category": "Tools",
+      "icon": "⌨️",
+      "version": "1.0.0",
+      "url": "apps/fake-terminal/index.html"
+    },
+    {
+      "id": "fake-music",
+      "name": "Fake Music",
+      "description": "音声ファイルを再生",
+      "category": "Media",
+      "icon": "🎵",
+      "version": "1.0.0",
+      "url": "apps/fake-music/index.html"
+    },
+    {
+      "id": "fake-gallery",
+      "name": "Fake Gallery",
+      "description": "画像を保存・閲覧・拡大",
+      "category": "Media",
+      "icon": "🖼️",
+      "version": "1.0.0",
+      "url": "apps/fake-gallery/index.html"
+    },
+    {
+      "id": "fake-qr",
+      "name": "Fake QR",
+      "description": "QRコードの作成・読み取り",
+      "category": "Tools",
+      "icon": "▦",
+      "version": "1.0.0",
+      "url": "apps/fake-qr/index.html"
+    },
+    {
+      "id": "fake-color",
+      "name": "Fake Color",
+      "description": "カラーコード・色調整・配色管理",
+      "category": "Creative",
+      "icon": "🌈",
+      "version": "1.0.0",
+      "url": "apps/fake-color/index.html"
+    },
+    {
+      "id": "fake-diagram",
+      "name": "Fake Diagram",
+      "description": "図形と接続線で図解を作成",
+      "category": "Productivity",
+      "icon": "🔷",
+      "version": "1.0.0",
+      "url": "apps/fake-diagram/index.html"
+    },
+    {
+      "id": "fake-recorder",
+      "name": "Fake Recorder",
+      "description": "マイクで録音して再生・保存",
+      "category": "Media",
+      "icon": "🎙️",
+      "version": "1.0.0",
+      "url": "apps/fake-recorder/index.html"
+    },
+    {
+      "id": "fake-share",
+      "name": "Fake Share",
+      "description": "アプリ間の共有領域とデータ入出力",
+      "category": "Tools",
+      "icon": "↗",
+      "version": "1.0.0",
+      "url": "apps/fake-share/index.html"
     }
   ]
 }

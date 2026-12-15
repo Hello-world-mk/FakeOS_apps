@@ -1,0 +1,9 @@
+{
+  "id": "fake-gallery",
+  "name": "Fake Gallery",
+  "description": "画像を保存・閲覧・拡大",
+  "version": "1.0.0",
+  "author": "FakeOS",
+  "icon": "🖼️",
+  "main": "index.html"
+}
