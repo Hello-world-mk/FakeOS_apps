@@ -1,11 +1,15 @@
 {
-  "version": "5.4",
-  "file": "FakeOS_5.4.html",
+  "version": "6.0.0",
+  "file": "FakeOS_6.0.html",
+  "releaseTag": "v6.0.0",
+  "releaseUrl": "https://github.com/Hello-world-mk/FakeOS_apps/releases/tag/v6.0.0",
   "releaseNotes": [
-    "通知センター2.0: 通知履歴・おやすみモード",
-    "タスクマネージャーとアプリ管理",
-    "クリップボード履歴",
-    "システム情報",
-    "FakeOS 5.4 ツールパネル"
+    "FakeOS 6.0 メジャーアップデート",
+    "デザイン刷新: ダークモード、アクセントカラー、画面倍率",
+    "マルチタスク管理: タスクマネージャー、Overview",
+    "アプリ管理: インストール済みアプリの確認、削除、権限設定",
+    "GitHub Releasesとmanifest.jsonによる更新確認",
+    "システム機能: ユーザー管理、バックアップ・復元、システム診断",
+    "クリップボード履歴"
   ]
 }
